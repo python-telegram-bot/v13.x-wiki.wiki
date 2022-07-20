@@ -148,10 +148,10 @@ If you're done playing around, stop the bot with:
 updater.stop()
 ```
 
-**Note:** As you have read earlier, the `Updater` runs in a separate thread. That is very nice for this tutorial, but if you are writing a script, you probably want to stop the Bot by pressing Ctrl+C or sending a signal to the Bot process. To do that, use `updater.idle()`. It blocks execution until one of those two things occur, then calls `updater.stop()` and then continues execution of the script.
+**Note:** As you have read earlier, the `Updater` runs in a separate thread. That is very nice for this tutorial, but if you are writing a script, you probably want to stop the Bot by pressing Ctrl+C or sending a signal to the Bot process. To do that, use `updater.idle()`. It blocks execution until one of those two things occurs, then calls `updater.stop()` and then continues execution of the script.
 
 #### What to read next?
-Have a look at the ready-to-run [examples](https://github.com/python-telegram-bot/python-telegram-bot/tree/master/examples).
+Have a look at the ready-to-run [examples](https://github.com/python-telegram-bot/python-telegram-bot/tree/v13.x/examples).
 
 Learn about the library exceptions and best practices in [[Exception Handling|Exception-Handling]].
 
