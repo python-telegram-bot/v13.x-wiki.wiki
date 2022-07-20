@@ -27,7 +27,7 @@ Some other resources that are not exclusively PTB-specific.
 
 ### Examples Explained
 
-An effort to make the [examples](https://github.com/python-telegram-bot/python-telegram-bot/tree/master/examples) even more accessible.
+An effort to make the [examples](https://github.com/python-telegram-bot/python-telegram-bot/tree/v13.x/examples) even more accessible.
 *You are very welcome to extend this section!*
 
 ### Networking
