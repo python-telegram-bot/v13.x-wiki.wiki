@@ -44,4 +44,4 @@ Major versions usually come with breaking changes, i.e. changes that lead to cod
 
 ### Administration
 
-Interesting mostly for the maintainers. They, too, need a place to take notes 🙂:D
+Interesting mostly for the maintainers. They, too, need a place to take notes 🙂
