@@ -73,11 +73,12 @@ Bots built using the `telegram.ext.Updater` class.
 * [SUMS MD 1400 Bot](https://github.com/AlirezaChinian/SUMS-1400-Telegram-Bot) - Official telegram bot of SUMS MD 1400
 * [SurfSpot Bot](https://github.com/ereid7/surfspot-bot-telegram) - Bot which retrieves the surf report for a given surf spot
 * [teleGit Bot](https://github.com/HeavenH/teleGit) — A bot to list the GitHub repositories, show users information.
-* [TimeZone Bot](https://gist.github.com/guysoft/4f220fe407a9bff37e3feff9f60f83a7) — Lets you pick a timezone. This bot also uses a class for its design pattern.
 * [Telegram-Facebook-bot](https://github.com/MorenK1/telegram-facebook-bot/blob/master/README.md) - a bot to load content from Facebok pages and send it to Telegram channels
 * [Telegram-Kraken-Bot](https://github.com/Endogen/Telegram-Kraken-Bot) — Trade crypto-currencies on the Kraken marketplace
 * [TelegramSSH](https://github.com/wwilliamcook/TelegramSSH) - Enables virtual SSH on bot machine without port forwarding.
+* [TheResistance-Avalon-Telegram-Bot](https://github.com/fatma0828/TheResistance-Avalon-Telegram-Bot) - Play The Resistance: Avalon in a Telegram group with your friends.
 * [thornode-telegram-bot](https://github.com/block42-blockchain-company/thornode-telegram-bot) - A telegram bot to monitor the status of THORNodes of the THORChain Blockchain.
+* [TimeZone Bot](https://gist.github.com/guysoft/4f220fe407a9bff37e3feff9f60f83a7) — Lets you pick a timezone. This bot also uses a class for its design pattern.
 * [toptracksbot](https://github.com/pltnk/toptracksbot) - This bot fetches videos from YouTube for the top three tracks of a specified artist according to Last.fm overall charts. [ᴛʀʏ ɪᴛ ᴏᴜᴛ](https://t.me/toptracksbot)
 * [Travis CI Telegram Notification](https://github.com/vanyakosmos/travis-tg-notifier) - helps to setup notifications about builds.
 * [Trading-Analysis-Bot](https://github.com/trinhvv/trading-analysis-bot) — Telegram chatbot for data-driven analytics of cryptocurrencies market, particularly Binance, providing standard technical indicators as well as modern statistical metrics for blockchain network [ᴛʀʏ ɪᴛ ᴏᴜᴛ](https://t.me/trading_analysis_bot)
