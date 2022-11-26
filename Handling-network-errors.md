@@ -6,8 +6,8 @@ It is hard for applications to identify when an error occurs as it is not always
 Network errors are a problem which each application have to deal with. Each application for its own use case and desired service level. 
 
 # Where things can break?
-## Locally (in ptb)
-For something to "break" locally we need to close the network socket. This is something that ptb doesn't do voluntarily and basically if you've encountered such a case, it's a bug.
+## Locally (in PTB)
+For something to "break" locally we need to close the network socket. This is something that PTB doesn't do voluntarily and basically if you've encountered such a case, it's a bug.
 
 ## Remotely on Telegram servers
 There is a suspicion that Telegram are closing connections on some conditions. Whether it is true or not we can't really tell. The application should still be able to deal with it.
@@ -20,21 +20,21 @@ There is a suspicion that Telegram are closing connections on some conditions. W
 # How to mitigate?
 
 ## Analysis
-There is no one way to handle networking issues. Each bot has its own usage pattern and unique network behaviour.
+There is no one way to handle networking issues. Each bot has its own usage pattern and unique network behavior.
 
-Some bots will require to provide answer to user requests within a limited time, while others can take all the time they need. Some bots will be ok with "loosing" a sent message once in a while, while others must ensure that the message was sent within a limited time frame. Some bots sends big files, while others only receive small files. etc. etc.
+Some bots will require to provide answer to user requests within a limited time, while others can take all the time they need. Some bots will be OK with "losing" a sent message once in a while, while others must ensure that the message was sent within a limited time frame. Some bots send big files, while others only receive small files. etc. etc.
 
 In addition, the network connection takes an important factor. Hosting your bot in a region with poor Internet (bandwidth / packet lost / disconnections) is the obvious example but it is not the only problem. In case the bot is hosted "far" from the Telegram Bot servers you'll experience greater latency and possibly more packet loss. TCP should be able to handle packet loss, however, there are side effects for that (when will TCP identify the loss of a packet? what will be the window size? etc.).
 
 Hosting the bot on a slow server can also affect performance and may be observed as networking issues.
 
-Once you've understood the usage pattern of your bot (that includes the QoS) you can go into fine tuning the ptb library for your needs.
+Once you've understood the usage pattern of your bot (that includes the QoS) you can go into fine-tuning the PTB library for your needs.
 
-## Tweaking ptb
+## Tweaking PTB
 ### urllib3 tweaks
-ptb performs HTTPS requests using `urllib3`. `urllib3` provides control over `connect_timeout` & `read_timeout`. `urllib3` does not separate between what would be considered read & write timeout, so `read_timeout` serves for both. The defaults chosen for each of these parameters is 5 seconds.
+PTB performs HTTPS requests using [`urllib3`](https://urllib3.readthedocs.io/en/stable/). `urllib3` provides control over `connect_timeout` & `read_timeout`. `urllib3` does not separate between what would be considered read & write timeout, so `read_timeout` serves for both. The defaults chosen for each of these parameters is 5 seconds.
 
-The `read_timeout` is overwritten to 20 seconds when using send methods which attach files (`send_audio`, `send_document`, etc.).
+The `read_timeout` is overridden to 20 seconds when using send methods which attach files (`send_audio`, `send_document`, etc.).
 When sending big files, calling `Bot.send_*(timeout=BIGGER_VALUE)` might be a good idea.
 
 The `connect_timeout` value controls the timeout for establishing a connection to the Telegram server(s).
@@ -57,7 +57,7 @@ Depending on the SLA you'd like to provide, if you suffer from frequent errors d
 
 ### Socket options
 Depending on your OS you may be able to set socket options to perform low level tweaks.
-At the moment, ptb is setting (hardcoded):
+At the moment, PTB is setting (hardcoded):
 * On all OSes:
 ```
 socket.SOL_SOCKET, socket.SO_KEEPALIVE, 1
@@ -73,10 +73,10 @@ socket.IPPROTO_TCP, socket.TCP_KEEPCNT, 8
 
 If you can suggest similar options suitable for other OSes (MS-Windows, MacOS) we're waiting for your PR.
 
-Another community contribution we'll be happy for is fine grained control on the socket options.
+Another community contribution we'll be happy for is fine-grained control on the socket options.
 
 ## Stabilizing your app
 When a network error occurs, be prepared to catch the [raised exception](https://python-telegram-bot.readthedocs.io/en/stable/telegram.error.html) and handle it according to your policy (do you want to retry? ignore? other?).
 
-## ptb
-If you think of another way to improve stability from within ptb, please contact us (the maintainers).
+## PTB
+If you think of another way to improve stability from within PTB, please contact us (the maintainers).
