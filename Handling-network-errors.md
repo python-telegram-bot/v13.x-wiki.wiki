@@ -32,7 +32,7 @@ Once you've understood the usage pattern of your bot (that includes the QoS) you
 
 ## Tweaking PTB
 ### urllib3 tweaks
-PTB performs HTTPS requests using [`urllib3`](https://urllib3.readthedocs.io/en/stable/). `urllib3` provides control over `connect_timeout` & `read_timeout`. `urllib3` does not separate between what would be considered read & write timeout, so `read_timeout` serves for both. The defaults chosen for each of these parameters is 5 seconds.
+PTB performs HTTPS requests using [`urllib3`](https://github.com/python-telegram-bot/urllib3/tree/1954df03958b164483282330b3a58092c070bc7a). `urllib3` provides control over `connect_timeout` & `read_timeout`. `urllib3` does not separate between what would be considered read & write timeout, so `read_timeout` serves for both. The defaults chosen for each of these parameters is 5 seconds.
 
 The `read_timeout` is overridden to 20 seconds when using send methods which attach files (`send_audio`, `send_document`, etc.).
 When sending big files, calling `Bot.send_*(timeout=BIGGER_VALUE)` might be a good idea.
